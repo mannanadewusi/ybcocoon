@@ -1,4 +1,5 @@
 import { Star } from 'lucide-react';
+import { motion } from 'motion/react';
 
 export function Testimonials() {
   const reviews = [
@@ -8,18 +9,45 @@ export function Testimonials() {
     { name: "Gift Onyinyechi", initial: "G", quote: "The best spa I have ever visited in Nigeria. Absolute luxury without the pretentiousness. Highly recommend for any professional." }
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+  };
+
   return (
     <section id="reviews" className="py-stack-lg bg-surface relative overflow-hidden">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
         
-        <div className="text-center mb-stack-lg">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-50px" }}
+          className="text-center mb-stack-lg"
+        >
           <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Voices of Restoration</span>
           <h2 className="font-headline-md text-headline-md mt-2">What Our Clients Say</h2>
-        </div>
+        </motion.div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter"
+        >
           {reviews.map((review, i) => (
-            <div key={i} className="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
+            <motion.div variants={itemVariants} key={i} className="bg-surface-container-low p-6 rounded-xl border border-outline-variant/10 flex flex-col justify-between">
               <div>
                   <div className="flex text-secondary mb-4 gap-1">
                     {[...Array(5)].map((_, j) => (
@@ -37,9 +65,9 @@ export function Testimonials() {
                   <p className="text-[10px] text-secondary font-label-caps">Verified Lekki Client</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
         
       </div>
     </section>

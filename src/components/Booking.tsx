@@ -1,5 +1,6 @@
 import { CalendarCheck, Activity } from 'lucide-react';
 import { useState } from 'react';
+import { motion } from 'motion/react';
 
 export function Booking() {
   const [formData, setFormData] = useState({
@@ -24,10 +25,15 @@ export function Booking() {
   };
 
   return (
-    <section id="book" className="py-stack-lg bg-primary text-on-primary">
+    <section id="book" className="py-stack-lg bg-primary text-on-primary overflow-hidden">
       <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
         
-        <div>
+        <motion.div 
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+        >
           <h2 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-stack-md leading-tight">Reserve Your Moment.</h2>
           <p className="font-body-lg text-body-lg text-surface/80 mb-stack-lg max-w-md">
             Schedule your session today. Our concierge will confirm your appointment instantly via WhatsApp.
@@ -35,26 +41,44 @@ export function Booking() {
           </p>
           
           <div className="space-y-6">
-            <div className="flex items-center gap-4">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              viewport={{ once: true }}
+              className="flex items-center gap-4"
+            >
               <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
                 <CalendarCheck className="text-secondary w-6 h-6" />
               </div>
               <p className="font-medium">Instant availability confirmation</p>
-            </div>
-            <div className="flex items-center gap-4">
+            </motion.div>
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 }}
+              viewport={{ once: true }}
+              className="flex items-center gap-4"
+            >
               <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
                 <Activity className="text-secondary w-6 h-6" />
               </div>
               <p className="font-medium">Personalized health screening</p>
-            </div>
+            </motion.div>
             
             <a href="tel:08099991526" className="border border-surface/30 backdrop-blur-sm hover:bg-surface/10 px-8 py-4 rounded-full font-label-caps text-label-caps transition-all w-max mt-8 block">
               Call Now: 0809 999 1526
             </a>
           </div>
-        </div>
+        </motion.div>
         
-        <div className="bg-surface p-8 rounded-2xl shadow-2xl text-on-surface relative">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="bg-surface p-8 rounded-2xl shadow-2xl text-on-surface relative"
+        >
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 gap-4">
               <label className="block">
@@ -124,7 +148,7 @@ export function Booking() {
               Confirm via WhatsApp
             </button>
           </form>
-        </div>
+        </motion.div>
         
       </div>
     </section>

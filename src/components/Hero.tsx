@@ -1,8 +1,13 @@
+import { motion } from 'motion/react';
+
 export function Hero() {
   return (
     <section className="relative h-screen min-h-[700px] flex items-center overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <img 
+        <motion.img 
+          initial={{ scale: 1.05 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 1.5, ease: "easeOut" }}
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz0zMmq13WdLO-Lqoz1Fjx64OcgX49wst0ygp6yEM2amZ94hnEyCv9Vo-XyofWdy9nXKZ-vpK-eP16qGCHNGHIFbqp6D4ULlNSmM1DurMws1O_YPE57p90GR2j-yCoyaEzf3pbYO8PCsagcm-P1YQWhOnVacfzZeHZxlvydSJW03VPUFLSMmgEQeIAaaCvebJGdiUxZ0R33M1SeE4ieaN6RgHiNSx83cgSBYq_iLXUNtwDyaCXaRDdwTE3OD8qkPGdcWjNYU9s1S8" 
           alt="A luxurious, cinematic interior of a high-end spa massage room in Lekki, Lagos." 
           className="w-full h-full object-cover"
@@ -11,7 +16,12 @@ export function Hero() {
       </div>
       
       <div className="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-on-primary">
-        <div className="max-w-3xl">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="max-w-3xl"
+        >
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-stack-md leading-tight">
             Escape the Lagos Stress.<br/>Enter a Cocoon of Therapeutic Stillness.
           </h1>
@@ -33,7 +43,7 @@ export function Hero() {
               Explore Services
             </button>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
