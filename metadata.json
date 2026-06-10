@@ -1,0 +1,6 @@
+{
+  "name": "yb-cocoon",
+  "description": "Luxury Day Spa Lekki - A sanctuary of therapeutic stillness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
